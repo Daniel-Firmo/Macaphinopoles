@@ -38,9 +38,7 @@ namespace Jogo
 
         public bool colisao(int t, int l)
         {
-            if(this.Left + Width >= l + 200 &&
-           this.Top >= t &&
-           this.Top + Height <= t + 200)
+            if(this.Left + Width >= l + 200 && this.Top >= t && this.Top + Height <= t + 200)
             {
                 return true;
             }
