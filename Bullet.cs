@@ -18,7 +18,7 @@ namespace Jogo
         {
             Left = x;
             Top = y;
-            Size = new System.Drawing.Size(200, 200);
+            Size = new System.Drawing.Size(20, 20);
             SizeMode = PictureBoxSizeMode.StretchImage;
             //string caminhoimagem = Path.Combine(
             //    Application.StartupPath,
@@ -36,17 +36,10 @@ namespace Jogo
             return Left + Width > 1920;
         }
 
-        public bool colisao(int t, int l)
+        public bool colisao(Player inimigo)
         {
-            if(this.Left + Width >= l + 200 && this.Top >= t && this.Top + Height <= t + 200)
-            {
-                return true;
-            }
-
-
-
-
-            return false;
+            return this.Bounds.IntersectsWith(inimigo.Bounds);
+      
         }
         
     }

@@ -10,6 +10,7 @@ namespace Jogo
     {
         public List<Bullet> Balas { get; set; } = new List<Bullet>();
         public int Velocidade { get; set; } = 10;
+        public int Vida { get; set; } = 1;
         private string nome;
         public string caminhoImagem { get; set; } = "";
         public string caminhoBala { get; set; } = "";
@@ -150,7 +151,7 @@ namespace Jogo
         {
             Bullet disparo = new Bullet(
                 Left + (Width/2),
-                Top - 20,
+                Top + 80,
                 this.caminhoBala
                 );
             Balas.Add(disparo);

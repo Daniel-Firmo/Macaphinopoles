@@ -8,6 +8,11 @@ namespace Jogo
     {
         private Player jogador;
         private Player jogador2;
+        private List<Enemy> inimigos = new List<Enemy>();
+        private Random random = new Random();
+        private int contadorSpawn = 0;
+
+
         public Game(string nome1, string nome2)
         {
             InitializeComponent();
@@ -62,11 +67,11 @@ namespace Jogo
         }
         bool a = false;
         int v = 0;
-
+        int pontos = 0;
 
         async private void sair(Bullet d)
         {
-            await Task.Delay(2500);
+            await Task.Delay(500);
             v = 0;
             a = false;
 
@@ -75,6 +80,49 @@ namespace Jogo
             d.Dispose();
 
         }
+
+
+
+        private void CriarInimigo()
+        {
+            int x = ClientSize.Width;
+            int y = random.Next(0, ClientSize.Height - 100);
+
+            Enemy inimigo;
+
+            if(random.Next(0, 100) < 30)
+            {
+                inimigo = new Enemyrapido(x, y);
+            }
+            else
+            {
+
+                inimigo = new Enemy(x, y);
+
+            }
+
+
+            inimigos.Add(inimigo);
+            Controls.Add(inimigo);
+
+
+        }
+
+        private void RemoverInimigo(Enemy inimigo)
+        {
+            Controls.Remove(inimigo);
+            inimigos.Remove(inimigo);
+            inimigo.Dispose();
+        }
+
+        private void removerBala(Bullet bala)
+        {
+            Controls.Remove(bala);
+            jogador.Balas.Remove(bala);
+            bala.Dispose();
+        }
+
+
         private void timer1_Tick(object sender, EventArgs e)
         {
             for (int i = jogador.Balas.Count - 1; i >= 0; i--)
@@ -83,17 +131,79 @@ namespace Jogo
                 disparo.Mover();
                 if (disparo.SaiuDaTela())
                 {
-                    Controls.Remove(disparo);
-                    jogador.Balas.RemoveAt(i);
-                    disparo.Dispose();
+                    removerBala(disparo);
                 }
 
             }
+
+            contadorSpawn++;
+
+            if (contadorSpawn >= 50) { 
+                CriarInimigo();
+                contadorSpawn = 0;
+            
+            }
+
+
+            for (int i = inimigos.Count - 1; i >= 0; i--) { 
+            
+                Enemy inimigo = inimigos[i];
+                inimigo.Mover();
+
+                if (inimigo.SaiuDaTela()){
+                    RemoverInimigo(inimigo);
+                    continue;
+                }
+
+                for(int j = jogador.Balas.Count - 1; j >= 0; j--)
+                {
+                    Bullet disparo = jogador.Balas[j];
+                    if (disparo.Bounds.IntersectsWith(inimigo.Bounds))
+                    {
+                        inimigo.ReceberDano();
+                        removerBala(disparo);
+                        break;
+                    }
+                }
+
+                if (inimigo.NaoEstaVivo())
+                {
+                    RemoverInimigo(inimigo);
+                    pontos += 10;
+                    labelPontos.Text = $"Rating: {pontos}";
+                    if (pontos >= 100)
+                    {
+                        Vitoria vitoria = new Vitoria();
+                        vitoria.Show();
+                        this.Close();
+                    }
+                    continue;
+                }
+
+                if (inimigo.Bounds.IntersectsWith(jogador.Bounds))
+                {
+                    jogador.Vida--;
+                    jogador2.Vida--;
+
+                    RemoverInimigo(inimigo);
+
+                    if(jogador.Vida <= 0 || jogador2.Vida <= 0)
+                    {
+                        timer1.Stop();
+                        Derrota derrota = new Derrota();
+                        derrota.Show();
+                        this.Close();
+                    }
+                }
+            }
+
+
 
             for (int i = jogador2.Balas.Count - 1; i >= 0; i--)
             {
 
                 Bullet disparo = jogador2.Balas[i];
+                disparo.Velocidade = 100;
                 if (v == 0 ) v = -disparo.Velocidade;
                 disparo.Mover();
                 if (disparo.SaiuDaTela())
@@ -103,14 +213,14 @@ namespace Jogo
                     disparo.Dispose();
                 }
 
-                if (disparo.colisao(jogador.Top, jogador.Left))
+                if (disparo.colisao(jogador))
                 {
                     a = true;
                 }
                 if (a)
                 {
-                    jogador.Left += v == 0 ? 0 : v + 10;
-                    disparo.Velocidade = v;
+                    jogador.Left += v == 0 ? 0 : v - 100;
+                    disparo.Velocidade = v-100;
                     sair(disparo);
 
 
