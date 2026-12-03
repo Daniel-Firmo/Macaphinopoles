@@ -13,9 +13,9 @@ namespace Jogo
     {
 
         public int Velocidade { get; set; } = 4;
-
+        public List<Bullet> Balas { get; set; } = new List<Bullet>();
         public int Vida { get; set; } = 3;
-
+        public string caminhoBala { get; set; } = "";
         public Enemy(int x, int y)
         {
             Size = new Size(100, 100);
@@ -25,6 +25,10 @@ namespace Jogo
                 "Assets",
                 "caruana.jpeg"
                 );
+            this.caminhoBala = Path.Combine(
+                Application.StartupPath,
+                "assets",
+                "torre.png");
         if (File.Exists(caminhoImagem))
             {
                 Image = Image.FromFile(caminhoImagem);
@@ -55,5 +59,21 @@ namespace Jogo
         {
             return Left + Width < 0;
         }
+
+        public Bullet atirar()
+        {
+            Bullet disparo = new Bullet(
+                Left + (Width / 2),
+                Top + 80,
+                this.caminhoBala
+                );
+            Balas.Add(disparo);
+            return disparo;
+
+        }
+
+
     }
+
+    
 }

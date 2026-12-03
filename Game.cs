@@ -145,17 +145,61 @@ namespace Jogo
             }
 
 
-            for (int i = inimigos.Count - 1; i >= 0; i--) { 
-            
+
+            for (int i = inimigos.Count - 1; i >= 0; i--) {
+
                 Enemy inimigo = inimigos[i];
                 inimigo.Mover();
 
+                if (contadorSpawn >= 49)
+                {
+                    Bullet disparoe = inimigo.atirar();
+                    disparoe.Velocidade = -20;
+
+                    Controls.Add(disparoe);
+
+
+                }
+               
                 if (inimigo.SaiuDaTela()){
                     RemoverInimigo(inimigo);
                     continue;
                 }
+                for (int g = inimigos.Count - 1; g >= 0; g--)
+                {
+                    for (int k = inimigos[g].Balas.Count - 1; k >= 0; k--)
+                    {
+                        inimigos[g].Balas[k].Mover();
 
-                for(int j = jogador.Balas.Count - 1; j >= 0; j--)
+                        if(inimigos[g].Balas[k].Left < 0)
+                        {
+                            Controls.Remove(inimigos[g].Balas[k]);
+                            inimigos[g].Balas[k].Dispose();
+                            inimigos[g].Balas.RemoveAt(k);
+                            
+                            continue;
+
+                        }
+
+
+
+                        if (inimigos[g].Balas[k].Bounds.IntersectsWith(jogador.Bounds) || inimigos[g].Balas[k].Bounds.IntersectsWith(jogador2.Bounds))
+                        {
+                            jogador.Vida -= 1;
+
+                            if (jogador.Vida <= 0 || jogador2.Vida <= 0)
+                            {
+                                timer1.Stop();
+                                Derrota derrota = new Derrota();
+                                derrota.Show();
+                                this.Close();
+                            }
+                        }
+                    }
+
+                }
+
+                    for (int j = jogador.Balas.Count - 1; j >= 0; j--)
                 {
                     Bullet disparo = jogador.Balas[j];
                     if (disparo.Bounds.IntersectsWith(inimigo.Bounds))
@@ -195,6 +239,7 @@ namespace Jogo
                         this.Close();
                     }
                 }
+                
             }
 
 
@@ -225,6 +270,7 @@ namespace Jogo
 
 
                 }
+               
             }
         }
 

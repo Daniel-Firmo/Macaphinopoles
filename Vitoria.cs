@@ -15,7 +15,7 @@ namespace Jogo
         public Vitoria()
         {
             InitializeComponent();
-            List<string> data = ["se perdesse isso aqui", "com um oponente desse é facil", "se fosse o hikaru nao teria ganhado", "ganhar do caruana é rotineiro", "nada extraordinario, mais uma vitoria contra o newba caruana"];
+            List<string> data = ["se perdesse isso aqui", "com um oponente desse é facil", "se fosse o hikaru nao teria ganhado", "ganhar do caruana é rotineiro", "nada extraordinario, mais uma vitoria contra o newba caruana", "se fosse o whateverfenixz nao teria ganhado", "caruana joga igual o yves obvio que voce que ganhou"];
             string sorteado = "brin de calcinha";
             if (data.Count > 0)
             {

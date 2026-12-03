@@ -15,7 +15,7 @@ namespace Jogo
         public Derrota()
         {
             InitializeComponent();
-            List<string> data = ["voce desconectou e o caruana ganhou", "voce tomou o mate do pastor pro caruana", "voce piscou e o caruana sabotou o jogo", "voce deixou o caruana ganhar para ele nao ficar tristinho", "voce tomou o gambyves", "o caruana te pagou para deixa-lo ganhar"];
+            List<string> data = ["voce desconectou e o caruana ganhou", "voce tomou o mate do pastor pro caruana", "voce piscou e o caruana sabotou o jogo", "voce deixou o caruana ganhar para ele nao ficar tristinho", "voce tomou o gambyves", "o caruana te pagou para deixa-lo ganhar", "dia de sorte do caruana", "voce é o daniel pastelico?"];
             string sorteado = "brin de calcinha";
             if (data.Count > 0)
             {
